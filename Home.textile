@@ -1,0 +1,29 @@
+# Maze task.
+
+This task is solving maze problem.The robot that doesn't have a prior knowledge about the maze
+starts walkinh through the maze at a starting point. The robot can see at only one 4 cells at a time:
+left, right, up and down. He doesn't remember x and y position where he was, but instead of it he 
+makes "marks" at cell where he was. If robot visites a maze cell, he increments cell's mark by 1 after leaving it.
+If robot has wrong direction and directs to the wall, he stays on the same place and receives an information
+that move failed.
+
+The task is to train a robot to finish a maze that he himself had an internal "algorightm" of maze solving after a 
+series of training.
+
+The approach is used here is reinforcement learning. Robot starts and after MAX_MOVES moves finishes a traing session.
+After that a solver calculated a score of robot pass throught the maze by the formula: 
+
+total_score = labir_max_score - fault_moves * self.PENALTY_FOR_FAULT_MOVE - self.move_count * self.PENALTY_FOR_ONE_MOVE - marks_failed * self.PENALTY_FOR_MORE_THAN_2_MARKS
+
+labir_max_score - not fault robot moves (no to the wall)
+PENALTY_FOR_FAULT_MOVE  - penalty for fault move (after some experiments I decided to set it to 0, and do not get fault moves from  the database)
+PENALTY_FOR_ONE_MOVE - penalty that increases with the robot moves count. It is entered to force a robot to move faster through the maze
+PENALTY_FOR_MORE_THAN_2_MARKS - penalty to force robot not return to the path that doesn't lead to finish (to make it pass it once)
+
+Initial set of parameters: 
+        self.RUN_COUNT = 1000
+        self.MAX_MOVES = 170
+        self.PENALTY_FOR_FAULT_MOVE = 0.0
+        self.PENALTY_FOR_ONE_MOVE = 4.0 / self.MAX_MOVES
+        self.BONUS_FOR_FINISHED = 2.5
+        self.PENALTY_FOR_MORE_THAN_2_MARKS = 4.0 / self.MAX_MOVES
